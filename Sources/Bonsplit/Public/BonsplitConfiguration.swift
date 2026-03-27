@@ -133,12 +133,18 @@ extension BonsplitConfiguration {
             /// When unset, Bonsplit derives separators from the chrome background.
             public var borderHex: String?
 
+            /// Optional hex color (`#RRGGBB` or `#RRGGBBAA`) for accent elements (active tab indicator, etc.).
+            /// When unset, Bonsplit uses the system accent color.
+            public var accentHex: String?
+
             public init(
                 backgroundHex: String? = nil,
-                borderHex: String? = nil
+                borderHex: String? = nil,
+                accentHex: String? = nil
             ) {
                 self.backgroundHex = backgroundHex
                 self.borderHex = borderHex
+                self.accentHex = accentHex
             }
         }
 
@@ -168,6 +174,10 @@ extension BonsplitConfiguration {
 
         /// Whether to show split buttons in the tab bar
         public var showSplitButtons: Bool
+
+        /// When true, split/browser/terminal buttons are hidden until the user
+        /// hovers over the pane header area.
+        public var autoHideSplitButtons: Bool
 
         /// Tooltip text for the tab bar's right-side action buttons
         public var splitButtonTooltips: SplitButtonTooltips
@@ -212,6 +222,7 @@ extension BonsplitConfiguration {
             minimumPaneWidth: CGFloat = 100,
             minimumPaneHeight: CGFloat = 100,
             showSplitButtons: Bool = true,
+            autoHideSplitButtons: Bool = false,
             splitButtonTooltips: SplitButtonTooltips = .default,
             animationDuration: Double = 0.15,
             enableAnimations: Bool = true,
@@ -224,6 +235,7 @@ extension BonsplitConfiguration {
             self.minimumPaneWidth = minimumPaneWidth
             self.minimumPaneHeight = minimumPaneHeight
             self.showSplitButtons = showSplitButtons
+            self.autoHideSplitButtons = autoHideSplitButtons
             self.splitButtonTooltips = splitButtonTooltips
             self.animationDuration = animationDuration
             self.enableAnimations = enableAnimations

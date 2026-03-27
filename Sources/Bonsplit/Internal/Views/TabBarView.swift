@@ -329,6 +329,9 @@ struct TabBarView: View {
     }
 
     private var shouldShowSplitButtonsNow: Bool {
+        if appearance.autoHideSplitButtons {
+            return isHoveringTabBar
+        }
         switch controlsVisibilityMode {
         case .always:
             return true
